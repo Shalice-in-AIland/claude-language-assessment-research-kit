@@ -4,6 +4,9 @@ All notable changes to CLARK, one entry per release (the git history carries the
 
 ## [Unreleased]
 
+### Added
+- **citation-integrity: the claim check reads open-access full text and quotes the passage behind every verdict.** For each citing passage the check now reaches the fullest text open to it through a legitimate route, in a stated order: your own copy, then an open-access full text (located through the work's OpenAlex record, PubMed Central, arXiv, a repository or the publisher's open page), then the abstract. A paywalled work is never reached any other way: it is checked on its abstract and listed as *full text paywalled — not read*. Every verdict reached on retrieved text now carries the source's own sentence or sentences, copied verbatim with a locator and the version read, and the report gains a claim-check table with one row per citing passage. A new verdict, *inconclusive — read it yourself*, marks a passage that settles the claim only in part, and goes to your call, never to the flag list. A discrepancy seen only in a version other than the one cited is inconclusive, never a mismatch. The portable edition changes in step, and the self-check's answer key and protocol say how an inconclusive verdict is scored. No script, option or exit code changes.
+
 ### Changed
 - README's opening sentence now also says that no skill ever helps hide AI involvement, with a pointer to charter rule 15, so the integrity-first promise on the front page matches the 2.0.0 charter. The repository's About description gains the same point: "Nothing invented, nothing silently changed, no AI use hidden."
 - `review_audit.py`'s missing-key message now suggests `~/.zshenv` rather than `~/.zshrc`. zsh reads `~/.zshenv` in every shell, interactive or not, but reads `~/.zshrc` only in interactive ones, so a key set there is invisible to a non-interactive run such as a scheduled task.
